@@ -123,6 +123,7 @@ Alle anderen Anmelde-Buttons führen zu `index.html#signup`.
 
 1. `impressum.html` und `datenschutz.html` sind live (Kopfzeile mit Wortmarke, `noindex`).
    Verantwortlich: Linus Rüsseler, c/o tink GmbH, Sophienstraße 21, 10178 Berlin, linus@htwerk.de (je Seite an zwei bzw. einer Stelle).
+   Direkt unter jeder Anschrift steht der Hinweis „Nur Postannahme“ (tink betreibt die Seite nicht und haftet nicht; Dezember 2026 auf Wunsch von Linus).
    Die Datenschutzerklärung beschreibt genau das, was die Seite tut: GitHub Pages, Cloudflare-DNS, keine Cookies,
    lokale Schriften, `htwerk-lang` nur nach Klick auf DE/EN, Links zu Luma und LinkedIn. Wenn sich daran etwas ändert
    (Formular, Analyse, eingebettete Inhalte) oder HTWerk ein Verein oder eine UG wird, beide Seiten anpassen.
