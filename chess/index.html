@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="de" data-title-de="HTWerk Chess – Der Schachclub an der HTW Berlin" data-title-en="HTWerk Chess – The chess club at HTW Berlin">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTWerk Chess</title>
+<script>(function(){var l;try{l=localStorage.getItem('htwerk-lang')}catch(e){}var q=(location.search.match(/[?&]lang=(de|en)/)||[])[1];if(q)l=q;if(l!=='de'&&l!=='en')l=/^de/i.test(navigator.language||'')?'de':'en';document.documentElement.lang=l})()</script>
+<meta name="description" content="HTWerk Chess ist der Schachclub von Studierenden an der HTW Berlin, für alle Studiengänge und jede Spielstärke.">
+<link rel="canonical" href="https://htwerk.de/chess/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="HTWerk">
+<meta property="og:title" content="HTWerk Chess – Der Schachclub an der HTW Berlin">
+<meta property="og:description" content="Für alle Studiengänge und jede Spielstärke. Komm in die Gruppe und spiel mit.">
+<meta property="og:url" content="https://htwerk.de/chess/">
+<meta property="og:image" content="https://htwerk.de/chess/img/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="preload" href="../fonts/marcellus-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero.webp" as="image" fetchpriority="high">
+<style>
+@font-face{font-family:"Marcellus";font-display:swap;src:url("../fonts/marcellus-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url("../fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url("../fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2")}
+:root{--black:#000;--white:#fff;--grey:#6B6B6B;--line:#E2E2E2;--pad:clamp(1.25rem,6vw,6.5rem)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color-scheme:light;background:var(--white);color:var(--black);font:400 1.0625rem/1.6 "IBM Plex Sans","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h1,h2{font-family:"Marcellus","Optima",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1;margin:0;text-wrap:balance}
+html[lang=en] [lang=de],html[lang=de] [lang=en]{display:none}
+.dark{background:var(--black);color:var(--white)}
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+.text{display:flex;flex-direction:column;justify-content:center;padding:5rem var(--pad)}
+.photo{position:relative;background:#B0B0B0}.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.85rem 1.4rem;font-weight:600;text-decoration:none;border:1.5px solid currentColor;background:none;cursor:pointer;border-radius:0}
+.btn.solid{background:var(--black);color:var(--white);border-color:var(--black)}.dark .btn.solid{background:var(--white);color:var(--black);border-color:var(--white)}
+.btn:hover{opacity:.75}
+</style>
+</head>
+<body>
+
+<style>
+header{position:absolute;top:0;right:0;z-index:5;padding:1.25rem clamp(1.25rem,3vw,2.5rem)}
+nav{display:flex;align-items:center;gap:1.5rem;background:var(--white);padding:.3rem 1.1rem}
+nav a{text-decoration:none;font-weight:600;font-size:.92rem;padding:.5rem 0;white-space:nowrap}nav a:hover{text-decoration:underline}
+.langsw{display:flex;border-left:1px solid var(--line);padding-left:.8rem}
+.langsw button{font-weight:600;font-size:.85rem;background:none;border:0;padding:.6rem .4rem;cursor:pointer;color:var(--grey)}
+.langsw button[aria-pressed=true]{color:var(--black);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.hero{grid-template-columns:40% 1fr 4.5rem;min-height:100svh}
+.hero .text{padding-left:clamp(1.25rem,4vw,4rem);padding-right:clamp(1.25rem,3vw,3rem)}
+h1{font-size:clamp(3.6rem,6.3vw,7rem);margin-bottom:1.9rem}
+h1 span.l{display:block}
+.h{position:relative;display:inline-block}
+.h svg{position:absolute;left:10%;width:80%;bottom:86%;fill:currentColor;overflow:visible}
+.hero p{font-size:clamp(1.1rem,1.6vw,1.35rem);margin:0 0 2.25rem;max-width:24em}
+.side{display:flex;align-items:center;justify-content:center}.side span{writing-mode:vertical-rl;font-size:.82rem;letter-spacing:.08em;white-space:nowrap}
+@media(max-width:52rem){
+ nav{gap:1rem;padding:.2rem .8rem}nav a{font-size:.85rem}
+ .split,.hero{grid-template-columns:1fr;min-height:auto}.hero .side{display:none}
+ .hero{min-height:100svh;grid-template-rows:auto 1fr}.hero .text{padding-top:8.5rem;padding-bottom:3rem}.hero .photo{min-height:42svh}
+}
+@media(max-width:26rem){nav a:first-child{display:none}}
+</style>
+<header><nav aria-label="Navigation">
+  <a href="#club"><span lang="de">Der Club</span><span lang="en">The club</span></a>
+  <a href="#aufgabe"><span lang="de">Aufgabe</span><span lang="en">Puzzle</span></a>
+  <a href="#mitmachen"><span lang="de">Mitmachen</span><span lang="en">Join</span></a>
+  <span class="langsw" role="group" aria-label="Sprache / Language"><button type="button" data-l="de">DE</button><button type="button" data-l="en">EN</button></span>
+</nav></header>
+
+<main>
+<section class="split hero">
+  <div class="text dark">
+    <h1><span class="l"><span class="h">H<svg viewBox="220 -2080 1050 580" aria-hidden="true"><path d="M300 -1500H1190V-1585H300ZM300 -1640L220 -2000L520 -1810L745 -2080L970 -1810L1270 -2000L1190 -1640Z"/></svg></span>TWerk</span><span class="l">Chess</span></h1>
+    <p><span lang="de">Der Schachclub an der HTW Berlin, für alle Studiengänge und jede Spielstärke.</span><span lang="en">The chess club at HTW Berlin, for every degree and every level.</span></p>
+    <div class="btns"><a class="btn solid" href="#mitmachen"><span lang="de">Mitspielen</span><span lang="en">Come and play</span></a><a class="btn" href="#aufgabe"><span lang="de">Aufgabe lösen</span><span lang="en">Solve the puzzle</span></a></div>
+  </div>
+  <div class="photo"><img src="img/hero.webp" fetchpriority="high" data-de="Weißer Springer auf einem glänzenden Schachbrett, dahinter unscharf die schwarzen Figuren" data-en="White knight on a glossy chessboard with the black pieces out of focus behind it" alt=""></div>
+  <div class="side" aria-hidden="true"><span>HTW BERLIN</span></div>
+</section>
+
+<style>
+/* Jede Figur kommt beim normalen Scrollen herein und steht, sobald ihr Abschnitt den Bildschirm füllt. Nichts hält die Seite fest.
+   --d = Strecke bis zum Bildrand (misst das Skript), --dir = Seite, --v = von oben (-1) oder unten (1) */
+.move{--dir:1;--v:-1;position:relative}.move.left{--dir:-1}
+.stage{min-height:100vh;min-height:100svh;overflow:clip;display:flex;align-items:center;justify-content:center;gap:clamp(1rem,3.5vw,4rem);padding:0 var(--pad)}
+.stage .say{flex:0 1 36rem}
+.say h2{font-size:clamp(2.9rem,6.2vw,6.2rem)}
+.say p{font-size:1.15rem;max-width:29rem;margin:1.75rem 0 0}
+.stage img{align-self:flex-end;flex:none;height:min(90svh,68vw);width:auto;max-width:none;margin-bottom:-1.2svh;backface-visibility:hidden}
+@keyframes pawn{0%{transform:translate3d(calc(var(--dir)*var(--d)),0,0)}50%{transform:translate3d(calc(var(--dir)*var(--d)*.42),0,0)}100%{transform:none}}
+@keyframes knight{0%{transform:translate3d(calc(var(--dir)*var(--d)),calc(var(--v)*var(--d)*.5),0)}62%{transform:translate3d(0,calc(var(--v)*var(--d)*.5),0)}100%{transform:none}}
+@keyframes bishop{0%{transform:translate3d(calc(var(--dir)*var(--d)),calc(var(--v)*var(--d)),0)}100%{transform:none}}
+@keyframes rook{0%{transform:translate3d(calc(var(--dir)*var(--d)),0,0)}100%{transform:none}}
+@keyframes queen{0%{transform:translate3d(calc(var(--dir)*var(--d)),var(--d),0)}100%{transform:none}}
+@keyframes king{0%{transform:translate3d(calc(var(--dir)*var(--d)),0,0)}34%{transform:translate3d(calc(var(--dir)*var(--d)*.66),0,0)}67%{transform:translate3d(calc(var(--dir)*var(--d)*.33),0,0)}100%{transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ .move img{--d:75vw;animation:1s linear both paused;animation-delay:calc(var(--p,1)*-1s);will-change:transform}
+ [data-path=pawn] img{animation-name:pawn;animation-timing-function:ease-in-out}[data-path=knight] img{animation-name:knight;animation-timing-function:ease-in-out}
+ [data-path=king] img{animation-name:king;animation-timing-function:ease-in-out}
+ [data-path=bishop] img{animation-name:bishop}[data-path=rook] img{animation-name:rook}[data-path=queen] img{animation-name:queen}
+ [data-path=bishop] img,[data-path=rook] img,[data-path=queen] img{animation-timing-function:cubic-bezier(.3,.3,.45,1)}
+ /* Kann der Browser Animationen selbst ans Scrollen koppeln, läuft alles ohne Skript */
+ @supports(animation-timeline:view()){
+  .move{view-timeline:--move block}
+  .move img{animation-duration:auto;animation-delay:0s;animation-play-state:running;animation-timeline:--move;animation-range:entry 12% entry 97%}
+ }
+}
+.left img{order:-1}
+@media(max-width:52rem){
+ .move{--v:1} /* am Handy von unten, damit die Figur den Satz nicht verdeckt */
+ .stage{height:max(100svh,36rem);flex-direction:column;align-items:stretch;justify-content:space-between;gap:1rem;padding-top:clamp(2.5rem,9svh,5rem)}
+ .stage .say{flex:none}.say h2{font-size:clamp(2.7rem,12vw,4.6rem)}.say p{margin-top:1.1rem;font-size:1.0625rem}
+ .stage img{order:1!important;height:auto;flex:0 1 54svh;width:100%;object-fit:contain;object-position:right bottom}
+ .left img{object-position:left bottom}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<div id="club">
+<section class="move dark left" data-path="pawn"><div class="stage">
+  <div class="say"><h2><span lang="de">Jeder fängt als Bauer an.</span><span lang="en">Everyone starts as a pawn.</span></h2>
+  <p><span lang="de">Du kennst die Regeln noch nicht? Komm trotzdem. Wir zeigen dir, wie die Figuren ziehen, und spielen die erste Partie mit dir.</span><span lang="en">Don’t know the rules yet? Come anyway. We’ll show you how the pieces move and play your first game with you.</span></p></div>
+  <img src="img/pawn.webp" width="731" height="1300" alt="" decoding="async">
+</div></section>
+<section class="move right" data-path="knight"><div class="stage">
+  <div class="say"><h2><span lang="de">Spring aus deinem Studiengang.</span><span lang="en">Jump out of your degree.</span></h2>
+  <p><span lang="de">Technik, Wirtschaft, Informatik, Design: Am Brett sitzt dir jemand gegenüber, den du in deiner Vorlesung nie treffen würdest.</span><span lang="en">Engineering, business, computing, design: across the board sits someone you’d never meet in your own lectures.</span></p></div>
+  <img src="img/knight.webp" width="639" height="1300" alt="" decoding="async">
+</div></section>
+<section class="move dark left" data-path="bishop"><div class="stage">
+  <div class="say"><h2><span lang="de">Sieh die ganze Diagonale.</span><span lang="en">See the whole diagonal.</span></h2>
+  <p><span lang="de">Nach der Partie gehen wir sie zusammen durch: Wo ist die Stellung gekippt, und welchen Zug habt ihr beide übersehen?</span><span lang="en">After the game we go through it together: where did it turn, and which move did you both miss?</span></p></div>
+  <img src="img/bishop.webp" width="531" height="1300" alt="" decoding="async">
+</div></section>
+<section class="move right" data-path="rook"><div class="stage">
+  <div class="say"><h2><span lang="de">Geradewegs ans Brett.</span><span lang="en">Straight to the board.</span></h2>
+  <p><span lang="de">Hinsetzen, Uhr stellen, spielen. Blitz, Schnellschach oder eine lange Partie ganz ohne Uhr.</span><span lang="en">Sit down, set the clock, play. Blitz, rapid, or one long game with no clock at all.</span></p></div>
+  <img src="img/rook.webp" width="711" height="1300" alt="" decoding="async">
+</div></section>
+<section class="move dark left" data-path="queen"><div class="stage">
+  <div class="say"><h2><span lang="de">Spiel in jede Richtung.</span><span lang="en">Play in every direction.</span></h2>
+  <p><span lang="de">Auf dem Campus, online zwischen zwei Vorlesungen und, sobald wir genug sind, gegen andere Berliner Hochschulen. <a href="https://www.chess.com/club/htw-chess-club/join/cc4102" target="_blank" rel="noopener">Online spielen wir auf Chess.com.</a></span><span lang="en">On campus, online between two lectures and, once there are enough of us, against other Berlin universities. <a href="https://www.chess.com/club/htw-chess-club/join/cc4102" target="_blank" rel="noopener">Online, we play on Chess.com.</a></span></p></div>
+  <img src="img/queen.webp" width="539" height="1300" alt="" decoding="async">
+</div></section>
+</div>
+
+<style>
+.puz{grid-template-columns:minmax(0,1.05fr) 1fr;align-items:center}
+.puz .wrap{padding:clamp(1.25rem,4vw,4rem);padding-right:0}
+#board{display:grid;grid-template-columns:repeat(8,1fr);width:100%;max-width:calc(100svh - 6rem);margin-left:auto;border:1.5px solid #000;touch-action:manipulation}
+#board button{position:relative;aspect-ratio:1;border:0;padding:0;background:#CDCDCD;cursor:pointer;border-radius:0;overflow:hidden}
+#board button.d{background:#777}
+#board img{position:absolute;inset:5% 0 4%;width:100%;height:91%;object-fit:contain;pointer-events:none}
+#board img[src*=pawn]{inset:16% 0 4%;height:80%}
+#board .sel,#board .last{box-shadow:inset 0 0 0 4px #000}
+#board .to::after{content:"";position:absolute;inset:36%;background:#000;border-radius:50%}
+#board .to:has(img)::after{inset:4px;background:none;border:4px solid #000}
+#board button:focus-visible{outline:3px solid #000;outline-offset:-7px}
+.puz h2{font-size:clamp(2.6rem,5.2vw,4.6rem);margin-bottom:1.5rem}
+#msg{font-size:1.15rem;min-height:5em;max-width:28rem;margin:0 0 1.25rem}
+@media(max-width:52rem){.split.puz{grid-template-columns:minmax(0,1fr)}.puz .wrap{padding:0 1.25rem;order:2}.puz .text{padding:4.5rem 1.25rem 1.5rem}.puz .ctl{order:3}#board{margin:0 auto}#msg{min-height:3.4em;margin-bottom:0}.puz .btns{margin-top:1.25rem}.puz{padding-bottom:4.5rem}}
+</style>
+<section class="split puz" id="aufgabe">
+  <div class="wrap"><div id="board" role="group" aria-label="Schachbrett / Chessboard"></div></div>
+  <div class="text">
+    <h2><span lang="de">Weiß zieht und setzt in zwei Zügen matt.</span><span lang="en">White to move, mate in two.</span></h2>
+    <p id="msg" aria-live="polite"></p>
+    <div class="btns"><button class="btn" id="hint" type="button"><span lang="de">Tipp</span><span lang="en">Hint</span></button><button class="btn" id="reset" type="button"><span lang="de">Neu aufstellen</span><span lang="en">Reset board</span></button></div>
+  </div>
+</section>
+
+<style>
+.eve h2{font-size:clamp(2.6rem,5.5vw,4.5rem);margin-bottom:2.5rem}
+.eve{border-top:1px solid var(--line)}
+dl{margin:0;max-width:34rem}dl div{display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;padding:1.1rem 0;border-top:1px solid var(--line)}dl div:last-child{border-bottom:1px solid var(--line)}
+dt{font-weight:600}dd{margin:0}
+@media(max-width:52rem){.eve .photo{min-height:80vw}.eve .text{padding:4.5rem 1.25rem}dl div{grid-template-columns:6rem 1fr}}
+</style>
+<section class="split eve">
+  <div class="text">
+    <h2><span lang="de">Der erste Clubabend</span><span lang="en">The first club evening</span></h2>
+    <dl>
+      <div><dt><span lang="de">Wann</span><span lang="en">When</span></dt><dd><span lang="de">Termin folgt, zuerst in der <a href="https://chat.whatsapp.com/Cibab7XDSpwAWf7Zh49Ewv" target="_blank" rel="noopener">WhatsApp-Gruppe</a></span><span lang="en">Date to follow, first in the <a href="https://chat.whatsapp.com/Cibab7XDSpwAWf7Zh49Ewv" target="_blank" rel="noopener">WhatsApp group</a></span></dd></div>
+      <div><dt><span lang="de">Wo</span><span lang="en">Where</span></dt><dd><span lang="de">HTW Berlin, Raum folgt</span><span lang="en">HTW Berlin, room to follow</span></dd></div>
+      <div><dt><span lang="de">Für wen</span><span lang="en">Who</span></dt><dd><span lang="de">Alle Studierenden, mit oder ohne Wertungszahl</span><span lang="en">All students, rated or not</span></dd></div>
+      <div><dt><span lang="de">Mitbringen</span><span lang="en">Bring</span></dt><dd><span lang="de">Ein Brett oder eine Uhr, falls du eins von beidem hast</span><span lang="en">A board or a clock, if you own either</span></dd></div>
+    </dl>
+  </div>
+  <div class="photo"><img src="img/evening.webp" data-de="Schwarzer König und schwarze Dame in der Grundstellung, aus der Nähe" data-en="Black king and queen in their starting position, close up" alt="" decoding="async"></div>
+</section>
+
+<style>
+.join{margin-top:1.75rem}.say .ask{margin-top:1.25rem;font-size:1.0625rem}
+footer{padding:1.5rem var(--pad) 2.5rem;font-size:.9rem;color:var(--grey);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.fl{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}.fl a{padding:.6rem 0}
+footer svg{height:2.6rem;width:auto;fill:var(--black)}
+</style>
+<section class="move dark right" data-path="king" id="mitmachen"><div class="stage">
+  <div class="say"><h2><span lang="de">Jetzt bist du am Zug.</span><span lang="en">Now it’s your move.</span></h2>
+  <p><span lang="de">Komm in die WhatsApp-Gruppe oder tritt unserem Club auf Chess.com bei und spiel gleich los.</span><span lang="en">Join the WhatsApp group, or join our club on Chess.com and start playing right away.</span></p>
+  <div class="btns join"><a class="btn solid" href="https://chat.whatsapp.com/Cibab7XDSpwAWf7Zh49Ewv" target="_blank" rel="noopener"><span lang="de">WhatsApp-Gruppe</span><span lang="en">WhatsApp group</span></a><a class="btn" href="https://www.chess.com/club/htw-chess-club/join/cc4102" target="_blank" rel="noopener"><span lang="de">Club auf Chess.com</span><span lang="en">Club on Chess.com</span></a></div>
+  <p class="ask"><span lang="de">Fragen?</span><span lang="en">Questions?</span> <a href="mailto:linus@htwerk.de">linus@htwerk.de</a></p></div>
+  <img src="img/king.webp" width="483" height="1300" alt="" decoding="async">
+</div></section>
+</main>
+<footer><div class="fl"><a data-in href="../index.html">HTWerk</a><a data-in href="../impressum.html"><span lang="de">Impressum</span><span lang="en">Legal notice</span></a><a data-in href="../datenschutz.html"><span lang="de">Datenschutz</span><span lang="en">Privacy policy</span></a></div>
+<svg viewBox="143 -2080 1203 2080" role="img" aria-label="HTWerk Chess"><path d="M300 -1500H1190V-1585H300ZM300 -1640L220 -2000L520 -1810L745 -2080L970 -1810L1270 -2000L1190 -1640Z"/><path transform="scale(1,-1)" d="M1135 686Q1095 687 1035.0 687.5Q975 688 904.5 689.0Q834 690 757.5 690.5Q681 691 608.0 691.5Q535 692 469.0 691.0Q403 690 354 688V391Q354 306 356.5 242.5Q359 179 362.5 133.0Q366 87 371.5 56.0Q377 25 383 4V0H143V4Q149 25 154.5 56.0Q160 87 164.0 133.0Q168 179 170.0 242.5Q172 306 172 391V1042Q172 1127 170.0 1190.5Q168 1254 164.0 1300.5Q160 1347 154.5 1378.0Q149 1409 143 1430V1434H383V1430Q377 1409 371.5 1378.0Q366 1347 362.5 1300.5Q359 1254 356.5 1190.5Q354 1127 354 1042V786Q406 784 472.0 783.5Q538 783 610.0 783.5Q682 784 756.5 785.0Q831 786 900.5 787.5Q970 789 1030.5 791.0Q1091 793 1135 795V1042Q1135 1127 1132.5 1190.5Q1130 1254 1126.5 1300.5Q1123 1347 1117.5 1378.0Q1112 1409 1106 1430V1434H1346V1430Q1340 1409 1334.5 1378.0Q1329 1347 1325.0 1300.5Q1321 1254 1319.0 1190.5Q1317 1127 1317 1042V391Q1317 306 1319.0 242.5Q1321 179 1325.0 133.0Q1329 87 1334.5 56.0Q1340 25 1346 4V0H1106V4Q1112 25 1117.5 56.0Q1123 87 1126.5 133.0Q1130 179 1132.5 242.5Q1135 306 1135 391Z"/></svg></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
+
+/* ---------- Figuren ----------
+   Die Bewegung steht im CSS. Hier wird nur gemessen, wie weit jede Figur vom Bildrand entfernt ist. */
+const moves=$$('.move').map(el=>({el,img:el.querySelector('img'),stage:el.querySelector('.stage'),left:el.classList.contains('left')}));
+function measure(){const d=moves.map(({img:i,stage:s,left})=>(left?i.offsetLeft+i.offsetWidth:s.clientWidth-i.offsetLeft)*1.03);moves.forEach((m,i)=>m.img.style.setProperty('--d',d[i].toFixed(1)+'px'))}
+let width=innerWidth;addEventListener('resize',()=>{if(innerWidth!==width){width=innerWidth;measure()}}); // die Adressleiste am Handy ändert nur die Höhe
+addEventListener('load',()=>{measure();for(const m of moves)m.img.decode?.().catch(()=>{})}); // Bilder fertig, bevor man sie erreicht
+if(!CSS.supports('animation-timeline:view()')){let due=false;
+  const step=()=>{due=false;const h=innerHeight;for(const m of moves){const y=m.el.getBoundingClientRect().top;m.img.style.setProperty('--p',Math.min(1,Math.max(0,((h-y)/h-.12)/.85)).toFixed(4))}};
+  const ask=()=>{if(!due){due=true;requestAnimationFrame(step)}};
+  addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);step()}
+measure();
+
+/* ---------- Aufgabe ---------- */
+const FEN='r4r1k/pp4pp/2p4N/4q3/2Q5/8/PP3PPP/6K1',LEGAL={"a":["h6g8","h6f7","h6f5","h6g4","c4g8","c4f7","c4e6","c4c6","c4a6","c4d5","c4c5","c4b5","c4h4","c4g4","c4f4","c4e4","c4d4","c4b4","c4a4","c4d3","c4c3","c4b3","c4e2","c4c2","c4f1","c4c1","g1h1","g1f1","h2h3","g2g3","f2f3","b2b3","a2a3","h2h4","g2g4","f2f4","b2b4","a2a4"],"b":["h6g8","h6f7","h6f5","h6g4","g1h1","g1f1","h2h3","g2g3","f2f3","b2b3","a2a3","h2h4","g2g4","f2f4","b2b4","a2a4"]},KEY={a:'c4g8',b:'h6f7'};
+const NAME={p:['Bauer','pawn'],n:['Springer','knight'],b:['Läufer','bishop'],r:['Turm','rook'],q:['Dame','queen'],k:['König','king']};
+const MSG={
+ a:['Tippe auf eine weiße Figur und dann auf ihr Zielfeld.','Tap a white piece, then the square it should go to.'],
+ no:['Der Zug geht, aber danach entkommt Schwarz. Versuch es noch einmal.','That move is legal, but Black gets away. Try again.'],
+ b:['Richtig: Dame auf g8. Der Turm muss schlagen. Und jetzt?','Right: queen to g8. The rook has to take. And now?'],
+ ha:['Der stärkste Zug opfert die stärkste Figur.','The strongest move gives up the strongest piece.'],
+ hb:['Der König ist von den eigenen Figuren eingemauert. Nur eine Figur kann über sie hinwegspringen.','The king is walled in by his own pieces. Only one piece can jump over them.'],
+ win:['Matt. Das heißt ersticktes Matt: Der König hat kein Feld mehr, weil seine eigenen Figuren alle besetzen.','Checkmate. It’s called a smothered mate: the king has no square left because his own pieces fill them all.']};
+const board=$('#board'),msg=$('#msg');let pos,step,sel,last,m='a',lock=0;
+const de=()=>root.lang==='de',say=k=>{m=k;msg.textContent=MSG[k][de()?0:1]};
+const sq=[];for(let r=8;r;r--)for(let f=0;f<8;f++)sq.push('abcdefgh'[f]+r);
+board.innerHTML=sq.map((s,i)=>`<button type="button" data-s="${s}" class="${(i+(i>>3))%2?'d':''}"></button>`).join('');
+const cell={};for(const b of board.children)cell[b.dataset.s]=b;
+function draw(){for(const s of sq){const b=cell[s],c=pos[s],w=c&&c<'a',n=c&&NAME[c.toLowerCase()];
+  const src=n?`img/s_${w?'w':'b'}${n[1]}.webp`:'';
+  if((b.dataset.p||'')!==src){b.dataset.p=src;b.innerHTML=src?`<img src="${src}" alt="">`:''}
+  b.setAttribute('aria-label',s+(n?', '+(de()?n[0]+(w?' weiß':' schwarz'):(w?'white ':'black ')+n[1]):''));
+  b.classList.toggle('sel',s===sel);b.classList.toggle('last',!sel&&!!last&&last.includes(s));
+  b.classList.toggle('to',!!sel&&step!=='x'&&LEGAL[step].includes(sel+s))}}
+function start(){lock++;pos={};let i=0;for(const c of FEN.replace(/\//g,''))if(c>0)i+=+c;else pos[sq[i++]]=c;step='a';sel=last=null;say('a');draw()}
+const go=u=>{const a=u.slice(0,2),b=u.slice(2);pos[b]=pos[a];delete pos[a];last=[a,b]};
+board.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||step==='x')return;const s=b.dataset.s,c=pos[s];
+  if(c&&c<'a'){sel=sel===s?null:s;last=null;return draw()}
+  if(!sel)return;const u=sel+s;if(!LEGAL[step].includes(u)){sel=null;return draw()}
+  sel=null;if(u!==KEY[step]){say('no');return draw()}
+  go(u);if(step==='a'){step='x';draw();const id=++lock;setTimeout(()=>{if(id!==lock)return;go('f8g8');step='b';say('b');draw()},650)}else{step='x';say('win');draw()}});
+$('#reset').onclick=start;$('#hint').onclick=()=>{if(step!=='x')say('h'+step)};
+
+/* ---------- Sprache ---------- */
+/* gespeichert wird nur nach Klick auf DE/EN, gleicher Eintrag wie auf htwerk.de (siehe Datenschutzerklärung) */
+function lang(l,save){root.lang=l;if(save)try{localStorage.setItem('htwerk-lang',l)}catch(e){}
+  for(const a of $$('a[data-in]'))a.href=a.href.replace(/(\?lang=\w+)?$/,'?lang='+l);document.title=root.dataset[l==='de'?'titleDe':'titleEn'];
+  for(const b of $$('[data-l]'))b.setAttribute('aria-pressed',b.dataset.l===l);for(const i of $$('img[data-de]'))i.alt=i.dataset[l];say(m);draw();measure()}
+for(const b of $$('[data-l]'))b.onclick=()=>lang(b.dataset.l,true);
+start();lang(root.lang==='de'?'de':'en');
+}
+</script>
+</body>
+</html>
