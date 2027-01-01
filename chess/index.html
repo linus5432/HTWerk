@@ -66,7 +66,7 @@ h1 span.l{display:block}
 </style>
 <header><nav aria-label="Navigation">
   <a href="#club"><span lang="de">Der Club</span><span lang="en">The club</span></a>
-  <a href="#aufgabe"><span lang="de">Aufgabe</span><span lang="en">Puzzle</span></a>
+  <a href="#aufgabe"><span lang="de">Aufgaben</span><span lang="en">Puzzles</span></a>
   <a href="#mitmachen"><span lang="de">Mitmachen</span><span lang="en">Join</span></a>
   <span class="langsw" role="group" aria-label="Sprache / Language"><button type="button" data-l="de">DE</button><button type="button" data-l="en">EN</button></span>
 </nav></header>
@@ -76,7 +76,7 @@ h1 span.l{display:block}
   <div class="text dark">
     <h1><span class="l"><span class="h">H<svg viewBox="220 -2080 1050 580" aria-hidden="true"><path d="M300 -1500H1190V-1585H300ZM300 -1640L220 -2000L520 -1810L745 -2080L970 -1810L1270 -2000L1190 -1640Z"/></svg></span>TWerk</span><span class="l">Chess</span></h1>
     <p><span lang="de">Der Schachclub an der HTW Berlin, für alle Studiengänge und jede Spielstärke.</span><span lang="en">The chess club at HTW Berlin, for every degree and every level.</span></p>
-    <div class="btns"><a class="btn solid" href="#mitmachen"><span lang="de">Mitspielen</span><span lang="en">Come and play</span></a><a class="btn" href="#aufgabe"><span lang="de">Aufgabe lösen</span><span lang="en">Solve the puzzle</span></a></div>
+    <div class="btns"><a class="btn solid" href="#mitmachen"><span lang="de">Mitspielen</span><span lang="en">Come and play</span></a><a class="btn" href="#aufgabe"><span lang="de">Aufgaben lösen</span><span lang="en">Solve the puzzles</span></a></div>
   </div>
   <div class="photo"><img src="img/hero.webp" fetchpriority="high" data-de="Weißer Springer auf einem glänzenden Schachbrett, dahinter unscharf die schwarzen Figuren" data-en="White knight on a glossy chessboard with the black pieces out of focus behind it" alt=""></div>
   <div class="side" aria-hidden="true"><span>HTW BERLIN</span></div>
@@ -151,24 +151,32 @@ h1 span.l{display:block}
 .puz{grid-template-columns:minmax(0,1.05fr) 1fr;align-items:center}
 .puz .wrap{padding:clamp(1.25rem,4vw,4rem);padding-right:0}
 #board{display:grid;grid-template-columns:repeat(8,1fr);width:100%;max-width:calc(100svh - 6rem);margin-left:auto;border:1.5px solid #000;touch-action:manipulation}
-#board button{position:relative;aspect-ratio:1;border:0;padding:0;background:#CDCDCD;cursor:pointer;border-radius:0;overflow:hidden}
-#board button.d{background:#777}
-#board img{position:absolute;inset:5% 0 4%;width:100%;height:91%;object-fit:contain;pointer-events:none}
-#board img[src*=pawn]{inset:16% 0 4%;height:80%}
+#board button{position:relative;aspect-ratio:1;border:0;padding:0;background:#EFEFEF;cursor:pointer;border-radius:0;overflow:hidden}
+#board button.d{background:#A3A3A3}
+#board svg{position:absolute;inset:5%;width:90%;height:90%;pointer-events:none;stroke:#000;stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round}
+.pw{fill:#fff;--in:#000}.pb{fill:#000;--in:#fff}
+.i{fill:none;stroke:var(--in);stroke-width:3}.e{fill:var(--in);stroke:none}.x{fill:none;stroke-width:5}
 #board .sel,#board .last{box-shadow:inset 0 0 0 4px #000}
 #board .to::after{content:"";position:absolute;inset:36%;background:#000;border-radius:50%}
-#board .to:has(img)::after{inset:4px;background:none;border:4px solid #000}
+#board .to:has(svg)::after{inset:4px;background:none;border:4px solid #000}
 #board button:focus-visible{outline:3px solid #000;outline-offset:-7px}
+.tabs{display:flex;gap:.5rem;margin:0 0 1.5rem}
+.tabs button{width:2.75rem;height:2.75rem;border:1.5px solid #000;background:none;font-weight:600;cursor:pointer;border-radius:0;padding:0}
+.tabs button[aria-pressed=true]{background:#000;color:#fff}
+.tabs button.ok::after{content:"";display:inline-block;width:.32em;height:.62em;margin-left:.3em;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+#next[hidden]{display:none}
 .puz h2{font-size:clamp(2.6rem,5.2vw,4.6rem);margin-bottom:1.5rem}
 #msg{font-size:1.15rem;min-height:5em;max-width:28rem;margin:0 0 1.25rem}
 @media(max-width:52rem){.split.puz{grid-template-columns:minmax(0,1fr)}.puz .wrap{padding:0 1.25rem;order:2}.puz .text{padding:4.5rem 1.25rem 1.5rem}.puz .ctl{order:3}#board{margin:0 auto}#msg{min-height:3.4em;margin-bottom:0}.puz .btns{margin-top:1.25rem}.puz{padding-bottom:4.5rem}}
 </style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="pc-p" viewBox="6 2 88 92"><path d="M39 46h22c0 13 6 22 13 33H26c7-11 13-20 13-33z"/><circle cx="50" cy="33" r="14.5"/><path d="M22 90h56v-6q0-5-5-5H27q-5 0-5 5z"/></symbol><symbol id="pc-r" viewBox="6 2 88 92"><path d="M25 17h13v8h7v-8h10v8h7v-8h13v20l-9 7v27l7 8H27l7-8V44l-9-7z"/><path class="i" d="M34 44h32M34 71h32"/><path d="M22 90h56v-6q0-5-5-5H27q-5 0-5 5z"/></symbol><symbol id="pc-n" viewBox="6 2 88 92"><path d="M35.2 76.6C35.5 75.6 36.0 72.6 37.1 70.5C38.2 68.5 40.3 66.2 41.8 64.2C43.3 62.1 45.2 60.0 46.1 58.1C46.9 56.2 47.3 54.3 47.0 52.9C46.8 51.5 45.6 50.2 44.4 49.9C43.3 49.5 41.6 50.2 40.1 50.8C38.7 51.4 37.3 52.8 35.8 53.5C34.4 54.3 32.9 55.1 31.5 55.3C30.2 55.5 28.7 55.2 27.9 54.7C27.1 54.2 26.5 53.0 26.6 52.3C26.6 51.6 27.3 51.2 28.2 50.8C29.2 50.4 31.1 50.2 32.2 49.9C33.3 49.5 34.8 48.8 34.7 48.7C34.5 48.5 32.7 48.9 31.4 49.1C30.1 49.3 28.1 50.1 26.9 49.9C25.7 49.6 24.7 48.4 24.3 47.4C23.9 46.4 24.0 45.1 24.6 43.8C25.2 42.5 26.6 41.3 27.9 39.5C29.2 37.8 30.9 35.5 32.2 33.5C33.5 31.4 34.6 29.3 35.8 27.4C37.1 25.4 38.5 23.4 39.8 21.9C41.1 20.4 42.8 19.8 43.8 18.6C44.7 17.3 45.0 16.2 45.7 14.6C46.5 13.0 47.6 9.9 48.4 8.8C49.1 7.8 49.7 7.4 50.4 8.2C51.0 9.1 51.5 12.3 52.0 14.0C52.5 15.7 52.2 17.2 53.3 18.3C54.4 19.3 56.8 19.0 58.6 20.1C60.4 21.2 62.6 22.9 64.2 24.9C65.9 27.0 67.3 29.4 68.5 32.2C69.7 35.0 70.5 38.3 71.1 41.7C71.7 45.0 72.1 48.8 72.1 52.3C72.2 55.8 71.8 59.9 71.5 62.9C71.1 66.0 70.5 68.3 70.2 70.5C69.8 72.8 69.6 75.6 69.5 76.6Z"/><path class="i" d="M57.0 25.7C64.4 35.6 66.0 52.3 63.9 69.0"/><circle class="e" cx="39.8" cy="31.8" r="2.6"/><path d="M22 90h56v-6q0-5-5-5H27q-5 0-5 5z"/></symbol><symbol id="pc-b" viewBox="6 2 88 92"><path d="M50 20c12 9 20 20 20 32 0 8-5 14-11 17l5 10H36l5-10c-6-3-11-9-11-17 0-12 8-23 20-32z"/><circle cx="50" cy="15" r="6"/><path class="i" d="M58 33L48 49M40 69h20"/><path d="M22 90h56v-6q0-5-5-5H27q-5 0-5 5z"/></symbol><symbol id="pc-q" viewBox="6 2 88 92"><path d="M29 79L15 37l18 16V25l12 23 5-29 5 29 12-23v28l18-16-14 42z"/><circle cx="15" cy="33" r="5"/><circle cx="33" cy="21" r="5"/><circle cx="50" cy="15" r="5"/><circle cx="67" cy="21" r="5"/><circle cx="85" cy="33" r="5"/><path class="i" d="M27 70h46"/><path d="M22 90h56v-6q0-5-5-5H27q-5 0-5 5z"/></symbol><symbol id="pc-k" viewBox="6 2 88 92"><path class="x" d="M50 7v20M42 14h16"/><path d="M50 48c-8-9-9-16 0-24 9 8 8 15 0 24z"/><path d="M28 79c-3-11-14-16-14-28 0-10 8-16 17-16 9 0 15 5 19 13 4-8 10-13 19-13 9 0 17 6 17 16 0 12-11 17-14 28z"/><path class="i" d="M28 70h44"/><path d="M22 90h56v-6q0-5-5-5H27q-5 0-5 5z"/></symbol></svg>
 <section class="split puz" id="aufgabe">
   <div class="wrap"><div id="board" role="group" aria-label="Schachbrett / Chessboard"></div></div>
   <div class="text">
-    <h2><span lang="de">Weiß zieht und setzt in zwei Zügen matt.</span><span lang="en">White to move, mate in two.</span></h2>
+    <div class="tabs" id="tabs" role="group" aria-label="Aufgaben / Puzzles"></div>
+    <h2 id="ptitle"></h2>
     <p id="msg" aria-live="polite"></p>
-    <div class="btns"><button class="btn" id="hint" type="button"><span lang="de">Tipp</span><span lang="en">Hint</span></button><button class="btn" id="reset" type="button"><span lang="de">Neu aufstellen</span><span lang="en">Reset board</span></button></div>
+    <div class="btns"><button class="btn solid" id="next" type="button" hidden><span lang="de">Nächste Aufgabe</span><span lang="en">Next puzzle</span></button><button class="btn" id="hint" type="button"><span lang="de">Tipp</span><span lang="en">Hint</span></button><button class="btn" id="reset" type="button"><span lang="de">Neu aufstellen</span><span lang="en">Reset board</span></button></div>
   </div>
 </section>
 
@@ -225,35 +233,52 @@ if(!CSS.supports('animation-timeline:view()')){let due=false;
   addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);step()}
 measure();
 
-/* ---------- Aufgabe ---------- */
-const FEN='r4r1k/pp4pp/2p4N/4q3/2Q5/8/PP3PPP/6K1',LEGAL={"a":["h6g8","h6f7","h6f5","h6g4","c4g8","c4f7","c4e6","c4c6","c4a6","c4d5","c4c5","c4b5","c4h4","c4g4","c4f4","c4e4","c4d4","c4b4","c4a4","c4d3","c4c3","c4b3","c4e2","c4c2","c4f1","c4c1","g1h1","g1f1","h2h3","g2g3","f2f3","b2b3","a2a3","h2h4","g2g4","f2f4","b2b4","a2a4"],"b":["h6g8","h6f7","h6f5","h6g4","g1h1","g1f1","h2h3","g2g3","f2f3","b2b3","a2a3","h2h4","g2g4","f2f4","b2b4","a2a4"]},KEY={a:'c4g8',b:'h6f7'};
+/* ---------- Aufgaben ----------
+   fen = Stellung, line = Lösung (Weiß, Antwort von Schwarz, Weiß), legal = erlaubte weiße Züge je Schritt.
+   Jede Aufgabe hat genau eine Lösung, Schwarz genau eine Antwort. Texte: [deutsch, englisch] */
+const PUZ=[{"fen":"3r3k/1R5p/p4N2/1p4p1/8/2P4P/1P4P1/r5BK","line":["b7h7"],"legal":[["b7b8","b7h7","b7g7","b7f7","b7e7","b7d7","b7c7","b7a7","b7b6","b7b5","f6g8","f6e8","f6h7","f6d7","f6h5","f6d5","f6g4","f6e4","h1h2","h3h4","c3c4","g2g3","b2b3","g2g4","b2b4"]]},{"fen":"r4r1k/pp4pp/2p4N/4q3/2Q5/8/PP3PPP/6K1","line":["c4g8","f8g8","h6f7"],"legal":[["h6g8","h6f7","h6f5","h6g4","c4g8","c4f7","c4e6","c4c6","c4a6","c4d5","c4c5","c4b5","c4h4","c4g4","c4f4","c4e4","c4d4","c4b4","c4a4","c4d3","c4c3","c4b3","c4e2","c4c2","c4f1","c4c1","g1h1","g1f1","h2h3","g2g3","f2f3","b2b3","a2a3","h2h4","g2g4","f2f4","b2b4","a2a4"],["h6g8","h6f7","h6f5","h6g4","g1h1","g1f1","h2h3","g2g3","f2f3","b2b3","a2a3","h2h4","g2g4","f2f4","b2b4","a2a4"]]},{"fen":"2kr3r/pp1n1ppp/2p2n2/8/5B1q/3B1Q2/PPP2PPP/3R2K1","line":["f3c6","b7c6","d3a6"],"legal":[["f4b8","f4c7","f4h6","f4d6","f4g5","f4e5","f4g3","f4e3","f4d2","f4c1","f3c6","f3h5","f3d5","f3g4","f3e4","f3h3","f3g3","f3e3","f3e2","d3h7","d3g6","d3a6","d3f5","d3b5","d3e4","d3c4","d3e2","d3f1","g1h1","g1f1","d1d2","d1f1","d1e1","d1c1","d1b1","d1a1","h2h3","g2g3","c2c3","b2b3","a2a3","g2g4","c2c4","b2b4","a2a4"],["f4b8","f4c7","f4h6","f4d6","f4g5","f4e5","f4g3","f4e3","f4d2","f4c1","d3h7","d3g6","d3a6","d3f5","d3b5","d3e4","d3c4","d3e2","d3f1","g1h1","g1f1","d1d2","d1f1","d1e1","d1c1","d1b1","d1a1","h2h3","g2g3","f2f3","c2c3","b2b3","a2a3","g2g4","c2c4","b2b4","a2a4"]]}];
+const TXT=[
+ {t:['Weiß zieht und setzt in einem Zug matt.','White to move, mate in one.'],
+  hint:[['Turm und Springer arbeiten zusammen: Der eine gibt Schach, der andere deckt ihn.','Rook and knight work as a team: one gives check, the other protects it.']],
+  win:['Matt. Das ist das arabische Matt: Der Springer deckt den Turm und nimmt dem König zugleich das letzte Feld.','Checkmate. This is the Arabian mate: the knight protects the rook and takes the king’s last square.']},
+ {t:['Weiß zieht und setzt in zwei Zügen matt.','White to move, mate in two.'],
+  mid:['Richtig: Dame auf g8. Der Turm muss schlagen. Und jetzt?','Right: queen to g8. The rook has to take. And now?'],
+  hint:[['Der stärkste Zug opfert die stärkste Figur.','The strongest move gives up the strongest piece.'],['Der König ist von den eigenen Figuren eingemauert. Nur eine Figur kann über sie hinwegspringen.','The king is walled in by his own pieces. Only one piece can jump over them.']],
+  win:['Matt. Das heißt ersticktes Matt: Der König hat kein Feld mehr, weil seine eigenen Figuren alle besetzen.','Checkmate. It’s called a smothered mate: the king has no square left because his own pieces fill them all.']},
+ {t:['Weiß zieht und setzt in zwei Zügen matt.','White to move, mate in two.'],
+  mid:['Richtig: Dame schlägt c6. Der Bauer muss zurückschlagen. Und jetzt?','Right: queen takes c6. The pawn has to take back. And now?'],
+  hint:[['Vor dem König steht eine Bauernmauer. Reiß sie auf, auch wenn es teuer wird.','A wall of pawns guards the king. Break it open, even at a high price.'],['Ein Läufer bewacht schon die Fluchtfelder. Jetzt ist der andere dran.','One bishop already guards the escape squares. Now it’s the other one’s turn.']],
+  win:['Matt. Das ist Bodens Matt: Zwei Läufer kreuzen ihre Diagonalen vor dem König.','Checkmate. This is Boden’s mate: two bishops cross their diagonals in front of the king.']}];
 const NAME={p:['Bauer','pawn'],n:['Springer','knight'],b:['Läufer','bishop'],r:['Turm','rook'],q:['Dame','queen'],k:['König','king']};
-const MSG={
- a:['Tippe auf eine weiße Figur und dann auf ihr Zielfeld.','Tap a white piece, then the square it should go to.'],
- no:['Der Zug geht, aber danach entkommt Schwarz. Versuch es noch einmal.','That move is legal, but Black gets away. Try again.'],
- b:['Richtig: Dame auf g8. Der Turm muss schlagen. Und jetzt?','Right: queen to g8. The rook has to take. And now?'],
- ha:['Der stärkste Zug opfert die stärkste Figur.','The strongest move gives up the strongest piece.'],
- hb:['Der König ist von den eigenen Figuren eingemauert. Nur eine Figur kann über sie hinwegspringen.','The king is walled in by his own pieces. Only one piece can jump over them.'],
- win:['Matt. Das heißt ersticktes Matt: Der König hat kein Feld mehr, weil seine eigenen Figuren alle besetzen.','Checkmate. It’s called a smothered mate: the king has no square left because his own pieces fill them all.']};
-const board=$('#board'),msg=$('#msg');let pos,step,sel,last,m='a',lock=0;
-const de=()=>root.lang==='de',say=k=>{m=k;msg.textContent=MSG[k][de()?0:1]};
+const START=['Tippe auf eine weiße Figur und dann auf ihr Zielfeld.','Tap a white piece, then the square it should go to.'],NO=['Der Zug geht, aber danach entkommt Schwarz. Versuch es noch einmal.','That move is legal, but Black gets away. Try again.'];
+const board=$('#board'),msg=$('#msg'),tabs=$('#tabs'),next=$('#next'),solved=new Set();
+let n=0,pos,step,wait,sel,last,m=START,lock=0;
+const de=()=>root.lang==='de',say=x=>{m=x;msg.textContent=x[de()?0:1]};
 const sq=[];for(let r=8;r;r--)for(let f=0;f<8;f++)sq.push('abcdefgh'[f]+r);
 board.innerHTML=sq.map((s,i)=>`<button type="button" data-s="${s}" class="${(i+(i>>3))%2?'d':''}"></button>`).join('');
+tabs.innerHTML=PUZ.map((_,i)=>`<button type="button" data-i="${i}">${i+1}</button>`).join('');
 const cell={};for(const b of board.children)cell[b.dataset.s]=b;
-function draw(){for(const s of sq){const b=cell[s],c=pos[s],w=c&&c<'a',n=c&&NAME[c.toLowerCase()];
-  const src=n?`img/s_${w?'w':'b'}${n[1]}.webp`:'';
-  if((b.dataset.p||'')!==src){b.dataset.p=src;b.innerHTML=src?`<img src="${src}" alt="">`:''}
-  b.setAttribute('aria-label',s+(n?', '+(de()?n[0]+(w?' weiß':' schwarz'):(w?'white ':'black ')+n[1]):''));
-  b.classList.toggle('sel',s===sel);b.classList.toggle('last',!sel&&!!last&&last.includes(s));
-  b.classList.toggle('to',!!sel&&step!=='x'&&LEGAL[step].includes(sel+s))}}
-function start(){lock++;pos={};let i=0;for(const c of FEN.replace(/\//g,''))if(c>0)i+=+c;else pos[sq[i++]]=c;step='a';sel=last=null;say('a');draw()}
-const go=u=>{const a=u.slice(0,2),b=u.slice(2);pos[b]=pos[a];delete pos[a];last=[a,b]};
-board.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||step==='x')return;const s=b.dataset.s,c=pos[s];
+function draw(){
+  $('#ptitle').textContent=TXT[n].t[de()?0:1];
+  for(const b of tabs.children){const i=+b.dataset.i,ok=solved.has(i);b.setAttribute('aria-pressed',i===n);b.classList.toggle('ok',ok);b.setAttribute('aria-label',(de()?'Aufgabe ':'Puzzle ')+(i+1)+(ok?(de()?', gelöst':', solved'):''))}
+  next.hidden=!(wait==='end'&&n<PUZ.length-1);
+  for(const s of sq){const b=cell[s],c=pos[s]||'',w=c&&c<'a',k=c.toLowerCase(),a=c&&NAME[k];
+    if((b.dataset.p||'')!==c){b.dataset.p=c;b.innerHTML=c?`<svg class="${w?'pw':'pb'}" aria-hidden="true"><use href="#pc-${k}"/></svg>`:''}
+    b.setAttribute('aria-label',s+(a?', '+(de()?a[0]+(w?' weiß':' schwarz'):(w?'white ':'black ')+a[1]):''));
+    b.classList.toggle('sel',s===sel);b.classList.toggle('last',!sel&&!!last&&last.includes(s));
+    b.classList.toggle('to',!!sel&&!wait&&PUZ[n].legal[step/2].includes(sel+s))}}
+function start(i=n){n=i;lock++;pos={};let k=0;for(const c of PUZ[n].fen.replace(/\//g,''))if(c>0)k+=+c;else pos[sq[k++]]=c;step=0;wait=sel=last=null;say(START);draw()}
+const go=u=>{const a=u.slice(0,2),b=u.slice(2,4);pos[b]=pos[a];delete pos[a];last=[a,b]};
+board.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||wait)return;const s=b.dataset.s,c=pos[s],P=PUZ[n];
   if(c&&c<'a'){sel=sel===s?null:s;last=null;return draw()}
-  if(!sel)return;const u=sel+s;if(!LEGAL[step].includes(u)){sel=null;return draw()}
-  sel=null;if(u!==KEY[step]){say('no');return draw()}
-  go(u);if(step==='a'){step='x';draw();const id=++lock;setTimeout(()=>{if(id!==lock)return;go('f8g8');step='b';say('b');draw()},650)}else{step='x';say('win');draw()}});
-$('#reset').onclick=start;$('#hint').onclick=()=>{if(step!=='x')say('h'+step)};
+  if(!sel)return;const u=sel+s;sel=null;if(!P.legal[step/2].includes(u))return draw();
+  if(u!==P.line[step]){say(NO);return draw()}
+  go(u);step++;
+  if(step===P.line.length){wait='end';solved.add(n);say(TXT[n].win);return draw()}
+  wait='move';draw();const id=++lock;setTimeout(()=>{if(id!==lock)return;go(P.line[step++]);wait=null;say(TXT[n].mid);draw()},650)});
+tabs.onclick=e=>{const b=e.target.closest('button');if(b)start(+b.dataset.i)};
+next.onclick=()=>{start(n+1);tabs.children[n].focus({preventScroll:true})};
+$('#reset').onclick=()=>start();$('#hint').onclick=()=>{if(!wait)say(TXT[n].hint[step/2])};
 
 /* ---------- Sprache ---------- */
 /* gespeichert wird nur nach Klick auf DE/EN, gleicher Eintrag wie auf htwerk.de (siehe Datenschutzerklärung) */
